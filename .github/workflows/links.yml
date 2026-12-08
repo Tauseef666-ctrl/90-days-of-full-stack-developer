@@ -21,11 +21,13 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          # 403 and 429 are accepted because many docs sites rate-limit or
-          # block automated checkers even when the page is valid for humans.
+          # 401, 403, 406, and 429 are accepted because several legitimate
+          # sites block automated checkers (bot protection / rate limits)
+          # even though the page loads normally for humans. Real 404s and
+          # 5xx responses still fail the job.
           args: >-
             --no-progress
-            --accept 200,204,206,301,302,307,308,403,429
+            --accept 200,204,206,301,302,307,308,401,403,406,429
             --max-retries 3
             --timeout 20
             './**/*.md'

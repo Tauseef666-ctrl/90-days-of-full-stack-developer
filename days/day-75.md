@@ -19,7 +19,7 @@ Most breaches are boring: an over-privileged token, a leaked key, or a missing c
 ## Learn (45–60 min)
 
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
-- [web.dev — Learn Security](https://web.dev/learn/security)
+- [MDN — Web security](https://developer.mozilla.org/en-US/docs/Web/Security)
 - [MDN — Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
 - [Helmet](https://helmetjs.github.io/)
 

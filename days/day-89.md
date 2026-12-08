@@ -19,7 +19,7 @@ The work does not speak for itself. You have to present it clearly to the people
 ## Learn (45–60 min)
 
 - [Portfolio project brief](../projects/01-portfolio.md)
-- [Tech Interview Handbook — Resumes](https://www.techinterviewhandbook.org/resumes/)
+- [Tech Interview Handbook — Resumes](https://www.techinterviewhandbook.org/resume/)
 - [Tech Interview Handbook — Behavioral interviews](https://www.techinterviewhandbook.org/behavioral-interview/)
 
 > Pick one primary resource. Use the other as a reference, not as a second course. Take sparse notes; do not highlight.

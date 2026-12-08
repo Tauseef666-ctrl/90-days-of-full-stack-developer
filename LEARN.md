@@ -144,7 +144,7 @@ If you are just following along, you are not learning — you are transcribing.
 |---|---|
 | [Eloquent JavaScript, 4th ed.](https://eloquentjavascript.net/) | A beautiful introduction to programming and JavaScript, with projects |
 | [You Don't Know JS Yet](https://github.com/getify/You-Dont-Know-JS) | Deep language semantics: scope, closures, types, async |
-| [Deep JavaScript](https://exploringjs.com/deep-js/) | Advanced language behavior by Axel Rauschmayer |
+| [JavaScript Allongé, 6th ed.](https://leanpub.com/javascriptallongesix/read) | Deep language semantics and functional patterns, free to read online |
 | [Total TypeScript: Essentials](https://www.totaltypescript.com/books/total-typescript-essentials) | The best free TypeScript book, editor-first and exercise-driven |
 | [Practical Typography](https://practicaltypography.com/) | Make your UI text look intentional |
 | [Inclusive Components](https://inclusive-components.design/) | Accessible component patterns |
@@ -156,7 +156,7 @@ If you are just following along, you are not learning — you are transcribing.
 
 | Book | Why buy it |
 |---|---|
-| [CSS for JavaScript Developers](https://cssforjs.com/) — Josh Comeau | The missing CSS education for developers; interactive and excellent |
+| [CSS for JavaScript Developers](https://css-for-js.dev/) — Josh Comeau | The missing CSS education for developers; interactive and excellent |
 | [Refactoring UI](https://www.refactoringui.com/) — Adam Wathan & Steve Schoger | Design rules for developers who want their UIs to look professional |
 | [Designing Data-Intensive Applications, 2nd ed.](https://dataintensive.net/) — Kleppmann & Riccomini | The systems bible; read after you have shipped a database-backed app |
 | [The Pragmatic Programmer, 20th Anniversary ed.](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) | Habits that separate professionals from coders |

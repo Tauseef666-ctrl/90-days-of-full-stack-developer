@@ -18,7 +18,7 @@ Real apps have URLs. Routing is how the browser, the back button, and shareable 
 
 ## Learn (45–60 min)
 
-- [React Router docs](https://reactrouter.com/start/)
+- [React Router docs](https://reactrouter.com/)
 
 > Pick one primary resource. Use the other as a reference, not as a second course. Take sparse notes; do not highlight.
 

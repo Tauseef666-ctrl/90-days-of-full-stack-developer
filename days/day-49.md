@@ -19,7 +19,7 @@ This project combines routing, server state, forms, styling, and testing into on
 ## Learn (45–60 min)
 
 - [TanStack Query docs](https://tanstack.com/query/latest/docs/framework/react/overview)
-- [React Router docs](https://reactrouter.com/start/)
+- [React Router docs](https://reactrouter.com/)
 - [Vercel deployments](https://vercel.com/docs/deployments/overview)
 
 > Pick one primary resource. Use the other as a reference, not as a second course. Take sparse notes; do not highlight.

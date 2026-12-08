@@ -43,7 +43,7 @@ deliverable: "Capstone + portfolio + interview prep"
 - [System Design Primer](https://github.com/donnemartin/system-design-primer)
 - [Tech Interview Handbook](https://www.techinterviewhandbook.org/)
 - [NeetCode roadmap](https://neetcode.io/roadmap)
-- [Tech Interview Handbook — Resumes](https://www.techinterviewhandbook.org/resumes/)
+- [Tech Interview Handbook — Resumes](https://www.techinterviewhandbook.org/resume/)
 
 > Read the primary resource for the day, then close it and build. Use the rest only when you are stuck.
 

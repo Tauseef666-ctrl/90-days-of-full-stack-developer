@@ -40,7 +40,7 @@ deliverable: "Movie/recipe explorer"
 
 ## Resources
 
-- [React Router docs](https://reactrouter.com/start/)
+- [React Router docs](https://reactrouter.com/)
 - [TanStack Query docs](https://tanstack.com/query/latest/docs/framework/react/overview)
 - [React Hook Form](https://react-hook-form.com/get-started)
 - [shadcn/ui docs](https://ui.shadcn.com/docs)

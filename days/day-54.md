@@ -26,8 +26,8 @@ Auth is the most commonly botched feature in side projects. Getting it right is 
 
 ## Build (60–90 min)
 
-1. Add `users` and `sessions` tables (or use Better Auth's schema) and a register/login/logout flow.
-2. Hash passwords with Argon2id; never log or return the hash.
+1. Add a register/login/logout flow. If you use Better Auth, let it own the user/session tables and password hashing; if you implement auth manually, use Argon2id.
+2. Never log or return a password hash, and never store plain-text passwords.
 3. Set session cookies with `httpOnly`, `secure`, `sameSite=lax`, and an expiry.
 4. Protect routes with middleware and check ownership in every query.
 5. Write tests for: valid login, wrong password, missing session, and another user's resource.

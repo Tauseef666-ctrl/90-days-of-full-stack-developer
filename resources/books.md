@@ -9,7 +9,7 @@
 | Weeks 1–5 | [Eloquent JavaScript, 4th ed.](https://eloquentjavascript.net/) | The best free introduction to programming and the language | Free online |
 | Weeks 4–7 | [You Don't Know JS Yet](https://github.com/getify/You-Dont-Know-JS) | Scope, closures, types, async — the interview differentiators | Free on GitHub |
 | Weeks 6–8 | [Total TypeScript: Essentials](https://www.totaltypescript.com/books/total-typescript-essentials) | The free book that makes TypeScript click | Free online |
-| Weeks 2–3 (optional) | [CSS for JavaScript Developers](https://cssforjs.com/) | If your layouts look amateur and you want to fix it properly | Paid |
+| Weeks 2–3 (optional) | [CSS for JavaScript Developers](https://css-for-js.dev/) | If your layouts look amateur and you want to fix it properly | Paid |
 | Weeks 9–12 | [Designing Data-Intensive Applications, 2nd ed.](https://dataintensive.net/) | Why databases behave the way they do; read selected chapters | Paid |
 | After Day 90 | [A Philosophy of Software Design](https://web.stanford.edu/~ouster/cgi-bin/book.php) | Learn to fight complexity before you develop bad habits | Paid |
 | After Day 90 | [The Pragmatic Programmer, 20th Anniversary ed.](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) | Career-long habits | Paid |
@@ -34,12 +34,12 @@
 - **Why:** It explains the "why" behind the quirks interviewers love.
 - **Watch out for:** It is deep. Read a chapter, then test the idea in code. Do not binge it.
 
-### Deep JavaScript — Axel Rauschmayer
+### JavaScript Allongé, 6th ed. — Reginald Braithwaite
 
-- **Link:** [exploringjs.com/deep-js](https://exploringjs.com/deep-js/)
-- **Best for:** Precise semantics: values, operators, objects, classes, modules.
-- **Read:** As a reference when a behavior surprises you.
-- **Why:** More accurate than most blog posts and easier to navigate than the spec.
+- **Link:** [leanpub.com/javascriptallongesix/read](https://leanpub.com/javascriptallongesix/read)
+- **Best for:** Precise semantics and functional patterns: closures, higher-order functions, and composition.
+- **Read:** Selected chapters during Weeks 4–6, after functions and objects feel comfortable.
+- **Why:** Free to read online, rigorous, and it deepens the mental model behind React and async code.
 
 ### Total TypeScript: Essentials — Matt Pocock
 
@@ -69,7 +69,7 @@
 
 ### CSS for JavaScript Developers — Josh Comeau
 
-- **Link:** [cssforjs.com](https://cssforjs.com/)
+- **Link:** [css-for-js.dev](https://css-for-js.dev/)
 - **Best for:** Developers who can build functionality but cannot make it look good.
 - **When:** Weeks 2–3, or after Day 90.
 - **Why:** The clearest explanation of CSS layout, stacking contexts, and responsive thinking available. It is an investment, not a quick read.

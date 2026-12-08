@@ -93,7 +93,7 @@
 
 ### Josh Comeau — CSS for JavaScript Developers
 
-- **Link:** [cssforjs.com](https://cssforjs.com/)
+- **Link:** [css-for-js.dev](https://css-for-js.dev/)
 - **Cost:** One-time purchase (PPP discounts)
 - **Best for:** Developers who can build a React app but cannot make it look good.
 - **Use it:** Weeks 2–3, or after Day 90 as a deep CSS investment.
@@ -129,7 +129,7 @@
 - **Cost:** Subscription; some free courses
 - **Best for:** High-quality courses from industry practitioners.
 - **Use it:** Pick one course when you need a specific gap filled (CSS, React performance, Node, testing). Do not subscribe to collect courses.
-- **Free pick:** [Frontend Bootcamp](https://frontendmasters.com/courses/frontend-bootcamp/) (free account).
+- **Free pick:** [Frontend Masters Bootcamp](https://frontendmasters.com/bootcamp/) (free account).
 
 ### Udemy — Jonas Schmedtmann / Colt Steele / Maximilian Schwarzmüller
 
