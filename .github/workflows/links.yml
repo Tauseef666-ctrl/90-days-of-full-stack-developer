@@ -1,0 +1,32 @@
+name: Check links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Markdown link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # 403 and 429 are accepted because many docs sites rate-limit or
+          # block automated checkers even when the page is valid for humans.
+          args: >-
+            --no-progress
+            --accept 200,204,206,301,302,307,308,403,429
+            --max-retries 3
+            --timeout 20
+            './**/*.md'
+          fail: true

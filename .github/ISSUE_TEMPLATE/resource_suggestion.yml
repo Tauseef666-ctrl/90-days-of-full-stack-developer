@@ -1,0 +1,74 @@
+name: Suggest a resource
+description: Propose a course, video, book, docs page, or tool for the library.
+title: "[Resource] "
+labels: ["resource"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Resource URL
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title and author/channel
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Primary topic
+      options:
+        - HTML/CSS
+        - JavaScript
+        - TypeScript
+        - React
+        - Next.js
+        - Node/Express
+        - Databases/SQL
+        - Testing
+        - Security
+        - DevOps/Deployment
+        - System design
+        - Career/interviews
+        - AI tools
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: cost
+    attributes:
+      label: Cost
+      options:
+        - Free
+        - Free tier / free to audit
+        - Paid (optional)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is this better than what we currently link?
+      description: Be specific. "It is good" is not enough. What job does it do better?
+    validations:
+      required: true
+  - type: input
+    id: updated
+    attributes:
+      label: When was it last updated?
+      description: Check the publication or last-updated date. Version-sensitive resources age quickly.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The resource is free or clearly labeled paid.
+          required: true
+        - label: It teaches current patterns (not deprecated APIs as the default).
+          required: true
+        - label: It includes exercises, projects, or runnable examples.
+          required: false

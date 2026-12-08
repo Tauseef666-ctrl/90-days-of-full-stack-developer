@@ -1,0 +1,38 @@
+name: Ask a question
+description: Ask about the plan, a day, or where to go next.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which day or week?
+      placeholder: "Day 38 / Week 6"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Include what you have already tried and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant code or error
+      description: A minimal snippet and the exact error text. Use fenced code blocks.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before asking
+      options:
+        - label: I read the day file and the linked resource.
+          required: true
+        - label: I searched existing issues.
+          required: true
+        - label: I tried debugging for at least 20 minutes and can describe what I tried.
+          required: true
