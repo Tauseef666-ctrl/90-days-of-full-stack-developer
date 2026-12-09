@@ -17,7 +17,9 @@ export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 /** Prefix a site path with the GitHub Pages base path. */
 export function href(path: string): string {
   const normalised = path.startsWith("/") ? path : `/${path}`;
-  return `${BASE}${normalised}`.replace(/\/{2,}/g, "/") || "/";
+  const isRoute = normalised !== "/" && !normalised.endsWith("/") && !/\.[a-z0-9]+$/i.test(normalised);
+  const withSlash = isRoute ? `${normalised}/` : normalised;
+  return `${BASE}${withSlash}`.replace(/\/{2,}/g, "/") || "/";
 }
 
 /** Remove the base path so nav highlighting works in dev and production. */

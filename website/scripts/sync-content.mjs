@@ -233,7 +233,8 @@ for (const section of Object.keys(SECTIONS)) {
 function siteHref(route, hash = "") {
   const suffix = hash ? `#${hash}` : "";
   if (route === "/") return `${BASE}/`.replace(/\/{2,}/g, "/") + suffix;
-  return `${BASE}${route}`.replace(/\/{2,}/g, "/") + suffix;
+  const normalised = route.endsWith("/") ? route : `${route}/`;
+  return `${BASE}${normalised}`.replace(/\/{2,}/g, "/") + suffix;
 }
 
 function rewriteTarget(rawTarget, sourceRel) {
