@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
-**Read it as a website:** [tauseef666-ctrl.github.io/90-days-of-fullstack-developer](https://tauseef666-ctrl.github.io/90-days-of-fullstack-developer/)
+**Read it as a website:** [tauseef666-ctrl.github.io/90-days-of-full-stack-developer](https://tauseef666-ctrl.github.io/90-days-of-full-stack-developer/)
 
 [Start here](#-start-here) · [Curriculum](#-curriculum-at-a-glance) · [Projects](projects/) · [Resources](LEARN.md) · [Progress](PROGRESS.md)
 
@@ -141,8 +141,8 @@ The full day-by-day plan lives in **[CURRICULUM.md](CURRICULUM.md)**. Each day h
 
 ```bash
 # Clone the repo (fork it first if you want your own copy to commit to):
-git clone https://github.com/Tauseef666-ctrl/90-days-of-fullstack-developer.git
-cd 90-days-of-fullstack-developer
+git clone https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer.git
+cd 90-days-of-full-stack-developer
 ```
 
 ### 2. Read the plan
@@ -186,7 +186,7 @@ Use **[templates/daily-note.md](templates/daily-note.md)** for every day. Your n
 ## 📁 Repository structure
 
 ```text
-90-days-of-fullstack-developer/
+90-days-of-full-stack-developer/
 ├── README.md                  ← you are here
 ├── ROADMAP.md                 ← the big picture + Mermaid map
 ├── CURRICULUM.md              ← all 90 days in one table
@@ -227,7 +227,7 @@ Every core resource is free. If a link breaks or a paid resource is mislabeled, 
 
 The curriculum is also published as a searchable website with progress tracking, cheatsheets, interview banks, and the full project library:
 
-**[tauseef666-ctrl.github.io/90-days-of-fullstack-developer](https://tauseef666-ctrl.github.io/90-days-of-fullstack-developer/)**
+**[tauseef666-ctrl.github.io/90-days-of-full-stack-developer](https://tauseef666-ctrl.github.io/90-days-of-full-stack-developer/)**
 
 The site is generated from this repository's Markdown — there is no second copy of the content. The Astro source lives in [`website/`](website/), and [`.github/workflows/deploy-site.yml`](.github/workflows/deploy-site.yml) rebuilds and deploys it on every push to `main`.
 

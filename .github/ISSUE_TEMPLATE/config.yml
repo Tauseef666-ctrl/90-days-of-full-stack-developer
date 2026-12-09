@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Read the FAQ first
-    url: https://github.com/Tauseef666-ctrl/90-days-of-fullstack-developer/blob/main/docs/faq.md
+    url: https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/blob/main/docs/faq.md
     about: Most questions about time, prerequisites, AI, and jobs are answered here.
   - name: How to get help
-    url: https://github.com/Tauseef666-ctrl/90-days-of-fullstack-developer/blob/main/docs/getting-help.md
+    url: https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/blob/main/docs/getting-help.md
     about: A debugging protocol and a template for asking good questions.
   - name: Contributing guide
-    url: https://github.com/Tauseef666-ctrl/90-days-of-fullstack-developer/blob/main/CONTRIBUTING.md
+    url: https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/blob/main/CONTRIBUTING.md
     about: Resource standards, file conventions, and the PR process.

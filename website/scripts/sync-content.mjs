@@ -21,8 +21,8 @@ const CONTENT = path.join(WEBSITE, "src/content");
 const DATA = path.join(WEBSITE, "src/data");
 const PUBLIC = path.join(WEBSITE, "public");
 
-const BASE = (process.env.SITE_BASE ?? "/90-days-of-fullstack-developer").replace(/\/$/, "");
-const REPO = "https://github.com/Tauseef666-ctrl/90-days-of-fullstack-developer";
+const BASE = (process.env.SITE_BASE ?? "/90-days-of-full-stack-developer").replace(/\/$/, "");
+const REPO = "https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer";
 
 const SECTIONS = {
   projects: {

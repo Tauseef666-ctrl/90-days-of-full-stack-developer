@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, "../dist");
-const BASE = (process.env.SITE_BASE ?? "/90-days-of-fullstack-developer").replace(/\/$/, "");
+const BASE = (process.env.SITE_BASE ?? "/90-days-of-full-stack-developer").replace(/\/$/, "");
 const ORIGIN = "https://example.test";
 
 if (!fs.existsSync(DIST)) {

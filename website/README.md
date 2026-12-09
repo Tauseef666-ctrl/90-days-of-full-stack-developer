@@ -2,7 +2,7 @@
 
 The public site for **90 Days of Full Stack**, built with Astro and deployed to GitHub Pages.
 
-**Live:** https://tauseef666-ctrl.github.io/90-days-of-fullstack-developer/
+**Live:** https://tauseef666-ctrl.github.io/90-days-of-full-stack-developer/
 
 ## The rule
 
@@ -53,7 +53,7 @@ website/
 The repository is served from a project path, so `astro.config.mjs` sets:
 
 ```js
-base: "/90-days-of-fullstack-developer"
+base: "/90-days-of-full-stack-developer"
 ```
 
 For a custom domain or a user site, build with `SITE_URL` and `SITE_BASE` set:

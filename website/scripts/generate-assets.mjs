@@ -75,8 +75,8 @@ const manifest = {
   short_name: "FS90",
   description:
     "A complete, project-based 90-day full-stack curriculum: TypeScript, React 19, Next.js 16, Node, PostgreSQL, testing, security, Docker, CI/CD, and interview prep.",
-  start_url: "/90-days-of-fullstack-developer/",
-  scope: "/90-days-of-fullstack-developer/",
+  start_url: "/90-days-of-full-stack-developer/",
+  scope: "/90-days-of-full-stack-developer/",
   display: "standalone",
   background_color: PAPER,
   theme_color: PAPER,

@@ -6,10 +6,10 @@ export const SITE = {
   tagline: "From your first HTML tag to a deployed, tested full-stack product.",
   description:
     "A complete, project-based 90-day full-stack curriculum: TypeScript, React 19, Next.js 16, Node, PostgreSQL, testing, security, Docker, CI/CD, and interview prep.",
-  repo: "https://github.com/Tauseef666-ctrl/90-days-of-fullstack-developer",
+  repo: "https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer",
   author: "Tauseef Khan",
   year: 2026,
-  siteUrl: "https://tauseef666-ctrl.github.io/90-days-of-fullstack-developer",
+  siteUrl: "https://tauseef666-ctrl.github.io/90-days-of-full-stack-developer",
 };
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");

@@ -26,7 +26,7 @@ Version control is non-negotiable. A clean commit history is also a public recor
 ## Build (60–90 min)
 
 1. `git init` in your project, create a `.gitignore` (include `node_modules/`, `.env`, `.DS_Store`), and commit the initial page.
-2. Create a public GitHub repo named `90-days-of-fullstack-developer` and push `main`.
+2. Create a public GitHub repo named `90-days-of-full-stack-developer` and push `main`.
 3. Make three separate commits: semantic skeleton, content, and styles. Write imperative messages (`add profile sections`).
 4. Write a README with what the repo is, how to view it, and what you are learning.
 5. Practice: `git status`, `git diff`, `git log --oneline`, `git restore`, and `git stash`.
