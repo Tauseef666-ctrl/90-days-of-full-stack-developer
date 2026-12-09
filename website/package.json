@@ -1,0 +1,31 @@
+{
+  "name": "fs90-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.5",
+    "gray-matter": "^4.0.3",
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

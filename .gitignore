@@ -69,3 +69,9 @@ desktop.ini
 tmp/
 temp/
 .notes-private/
+
+# Website: generated from the root Markdown at build time
+website/src/content/
+website/src/data/
+website/.astro/
+website/.vercel/

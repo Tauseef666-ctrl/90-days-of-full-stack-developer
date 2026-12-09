@@ -1,0 +1,100 @@
+---
+import { render } from "astro:content";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { getSection, type SectionEntry } from "../../lib/content";
+import {
+  SECTION_META,
+  SITE,
+  curriculum,
+  href,
+  pad,
+  type SectionKey,
+} from "../../lib/site";
+
+interface Props {
+  entry: SectionEntry;
+  section: SectionKey;
+  position: number;
+  total: number;
+  prev?: SectionEntry;
+  next?: SectionEntry;
+}
+
+type StaticPath = {
+  params: { section: SectionKey; slug: string };
+  props: Props;
+};
+
+export async function getStaticPaths() {
+  const sections = Object.keys(SECTION_META) as SectionKey[];
+  const paths: StaticPath[] = [];
+
+  for (const section of sections) {
+    const { items } = await getSection(section);
+    items.forEach((entry, index) => {
+      paths.push({
+        params: { section, slug: entry.id },
+        props: {
+          entry,
+          section,
+          position: index + 1,
+          total: items.length,
+          prev: items[index - 1],
+          next: items[index + 1],
+        },
+      });
+    });
+  }
+
+  return paths;
+}
+
+const { entry, section, position, total, prev, next } = Astro.props as Props;
+const { Content, headings } = await render(entry);
+const { items } = await getSection(section);
+const meta = SECTION_META[section];
+
+const readingMinutes =
+  curriculum.sections[section]?.items.find((item) => item.slug === entry.id)?.readingMinutes ?? 5;
+
+const prevLink = prev
+  ? {
+      href: href(`/${section}/${prev.id}`),
+      title: prev.data.title,
+      label: "Previous",
+    }
+  : undefined;
+const nextLink = next
+  ? {
+      href: href(`/${section}/${next.id}`),
+      title: next.data.title,
+      label: "Next",
+    }
+  : undefined;
+---
+
+<DocsLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  kicker={`${meta.label} · ${pad(position)} / ${pad(total)}`}
+  crumbs={[
+    { label: "Home", href: href("/") },
+    { label: meta.label, href: href(`/${section}`) },
+    { label: entry.data.title },
+  ]}
+  meta={[`${readingMinutes} min read`, meta.label, "Checked December 2026"]}
+  headings={headings}
+  prev={prevLink}
+  next={nextLink}
+  editUrl={`${SITE.repo}/blob/main/${section}/${entry.id}.md`}
+  sidebar={{
+    variant: "section",
+    section: {
+      key: section,
+      title: meta.label,
+      items: items.map((item) => ({ slug: item.id, title: item.data.title })),
+    },
+  }}
+>
+  <Content />
+</DocsLayout>

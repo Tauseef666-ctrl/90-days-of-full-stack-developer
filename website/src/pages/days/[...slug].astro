@@ -1,0 +1,85 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { SITE, curriculum, dayPath, href, pad, weekPath } from "../../lib/site";
+
+type DayEntry = CollectionEntry<"days">;
+
+interface Props {
+  entry: DayEntry;
+  prev?: DayEntry;
+  next?: DayEntry;
+  readingMinutes: number;
+  file: string;
+}
+
+export async function getStaticPaths() {
+  const days = (await getCollection("days")).sort((a, b) => a.data.day - b.data.day);
+  const meta = curriculum.days;
+
+  return days.map((entry, index) => {
+    const info = meta.find((day) => day.d === entry.data.day);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        prev: days[index - 1],
+        next: days[index + 1],
+        readingMinutes: info?.readingMinutes ?? 5,
+        file: info?.file ?? `days/${entry.id}.md`,
+      },
+    };
+  });
+}
+
+const { entry, prev, next, readingMinutes, file } = Astro.props as Props;
+const { Content, headings } = await render(entry);
+const data = entry.data;
+
+const dayNumber = pad(data.day);
+const weekInfo = curriculum.weeks.find((week) => week.n === data.week);
+
+const prevLink = prev
+  ? {
+      href: href(dayPath(prev.data.day)),
+      title: `Day ${pad(prev.data.day)} — ${prev.data.title}`,
+      label: "Previous day",
+    }
+  : undefined;
+
+const nextLink = next
+  ? {
+      href: href(dayPath(next.data.day)),
+      title: `Day ${pad(next.data.day)} — ${next.data.title}`,
+      label: "Next day",
+    }
+  : undefined;
+---
+
+<DocsLayout
+  title={`Day ${dayNumber} — ${data.title}`}
+  description={data.outcome || data.description}
+  kicker={`Day ${dayNumber} · Week ${pad(data.week)} · ${data.phase}`}
+  crumbs={[
+    { label: "Home", href: href("/") },
+    { label: "Curriculum", href: href("/curriculum") },
+    { label: `Week ${pad(data.week)}`, href: href(weekPath(data.week)) },
+    { label: `Day ${dayNumber}` },
+  ]}
+  meta={[data.minutes, `${readingMinutes} min read`, `${data.weekTheme}`]}
+  headings={headings}
+  prev={prevLink}
+  next={nextLink}
+  editUrl={`${SITE.repo}/blob/main/${file}`}
+  sidebar={{ variant: "curriculum" }}
+  completeDay={dayNumber}
+>
+  <Content />
+
+  {weekInfo && (
+    <p>
+      This day is part of <a href={href(weekPath(weekInfo.n))}>Week {pad(weekInfo.n)} — {weekInfo.title}</a>.
+      The weekly deliverable is <strong>{weekInfo.deliverable}</strong>.
+    </p>
+  )}
+</DocsLayout>

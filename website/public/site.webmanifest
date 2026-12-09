@@ -1,0 +1,22 @@
+{
+  "name": "90 Days of Full Stack",
+  "short_name": "FS90",
+  "description": "A complete, project-based 90-day full-stack curriculum: TypeScript, React 19, Next.js 16, Node, PostgreSQL, testing, security, Docker, CI/CD, and interview prep.",
+  "start_url": "/90-days-of-fullstack-developer/",
+  "scope": "/90-days-of-fullstack-developer/",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#f4efe4",
+  "icons": [
+    {
+      "src": "favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

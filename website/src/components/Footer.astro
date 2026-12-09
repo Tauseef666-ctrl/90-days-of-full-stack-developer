@@ -1,0 +1,70 @@
+---
+import { SITE, href } from "../lib/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href={href("/")} aria-label={`${SITE.name} — home`}>
+          <span class="brand-mark">90</span>
+          <span class="brand-word">
+            90 Days
+            <strong>Full Stack</strong>
+          </span>
+        </a>
+        <p class="footer-note">
+          An open curriculum for people who want to build real software. Free-first, project-led,
+          honest about the work.
+        </p>
+        <p class="footer-note" style="margin-top: 10px">
+          Built by {SITE.author} · {year}
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href={href("/curriculum")}>Curriculum</a></li>
+          <li><a href={href("/days/day-01")}>Start at Day 1</a></li>
+          <li><a href={href("/weeks/week-01")}>Weekly overviews</a></li>
+          <li><a href={href("/progress")}>Your progress</a></li>
+          <li><a href={href("/roadmap")}>Roadmap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Library</h3>
+        <ul>
+          <li><a href={href("/projects")}>Projects</a></li>
+          <li><a href={href("/cheatsheets")}>Cheatsheets</a></li>
+          <li><a href={href("/interview")}>Interview prep</a></li>
+          <li><a href={href("/resources")}>Resources</a></li>
+          <li><a href={href("/docs")}>Guides</a></li>
+          <li><a href={href("/templates")}>Templates</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href={SITE.repo}>GitHub repository</a></li>
+          <li><a href={href("/contributing")}>Contributing</a></li>
+          <li><a href={href("/code-of-conduct")}>Code of conduct</a></li>
+          <li><a href={href("/license")}>MIT license</a></li>
+          <li><a href={`${SITE.repo}/issues`}>Report an issue</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>MIT licensed · Use it, fork it, teach with it.</span>
+      <span>
+        <a href={SITE.repo}>Source</a> · <a href={href("/search")}>Search</a> ·
+        <a href="#top">Back to top ↑</a>
+      </span>
+    </div>
+  </div>
+</footer>

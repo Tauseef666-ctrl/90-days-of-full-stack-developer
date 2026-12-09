@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { curriculum, dayPath, href, pad, phaseClass, weekPath } from "../lib/site";
+
+const weeks = curriculum.weeks;
+const short = (text: string, max = 110) =>
+  text.length > max ? `${text.slice(0, max).replace(/\s+\S*$/, "")}…` : text;
+---
+
+<BaseLayout
+  title="Curriculum"
+  description="The complete 90-day, 13-week full-stack curriculum: every day, every week, every deliverable."
+>
+  <div data-pagefind-body>
+  <section class="curriculum-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>The full plan · 13 weeks</p>
+      <h1>Ninety days,<br /><em>mapped.</em></h1>
+      <p>
+        Work through the weeks in order. Each day has one outcome, one build, and one self-check.
+        Each week ends with a deliverable that exists in public. Jump to any week below, or start at
+        Day 1 and trust the sequence.
+      </p>
+
+      <div class="curriculum-jump" aria-label="Jump to a week">
+        {weeks.map((week) => (
+          <a href={`#week-${pad(week.n)}`}>W{pad(week.n)}</a>
+        ))}
+      </div>
+
+      <div class="progress-toolbar">
+        <p>
+          <strong data-progress-count>0 / 90</strong> days complete · progress saved in this browser
+        </p>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap">
+          <a class="text-link" href={href("/progress")}>Open tracker →</a>
+          <a class="btn btn-sm btn-primary" href={href(dayPath(1))}>Start Day 1</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {weeks.map((week) => (
+      <section class:list={["curriculum-week", phaseClass(week.phase)]} id={`week-${pad(week.n)}`}>
+        <div class="curriculum-week-num" aria-hidden="true">{pad(week.n)}</div>
+        <div>
+          <div class="curriculum-week-head">
+            <div>
+              <p class="section-label">Days {week.days} · {week.readingMinutes} min read</p>
+              <h2><a href={href(weekPath(week.n))}>{week.title}</a></h2>
+              <p class="deliverable">{week.goal}</p>
+            </div>
+            <span class="phase">{week.phase}</span>
+          </div>
+
+          <div class="curriculum-days">
+            {week.daysList.map((day) => (
+              <a class="curriculum-day" href={href(dayPath(day.d))} data-day-link={pad(day.d)}>
+                <span class="d">{pad(day.d)}</span>
+                <span class="t">
+                  {day.title}
+                  <small>{short(day.outcome)}</small>
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <p class="route-note" style="margin-top: 14px">
+            <strong>Deliverable:</strong> {week.deliverable} · <a class="text-link" href={href(weekPath(week.n))}>Week overview →</a>
+          </p>
+        </div>
+      </section>
+    ))}
+  </div>
+  </div>
+</BaseLayout>

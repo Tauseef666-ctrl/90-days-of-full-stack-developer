@@ -1,0 +1,81 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getSection } from "../../lib/content";
+import { SECTION_META, curriculum, href, pad, type SectionKey } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const sections = Object.keys(SECTION_META) as SectionKey[];
+  return sections.map((section) => ({
+    params: { section },
+    props: { section },
+  }));
+}
+
+interface Props {
+  section: SectionKey;
+}
+
+const { section } = Astro.props;
+const { index, items } = await getSection(section);
+const meta = SECTION_META[section];
+const intro = index ? await render(index) : null;
+const IntroContent = intro?.Content;
+const count = items.length;
+const totalMinutes = (curriculum.sections[section]?.items ?? []).reduce(
+  (total, item) => total + (item.readingMinutes ?? 0),
+  0,
+);
+
+const kind: Record<SectionKey, string> = {
+  projects: "Project brief",
+  cheatsheets: "Cheatsheet",
+  interview: "Question bank",
+  resources: "Collection",
+  docs: "Guide",
+  templates: "Template",
+};
+
+const reading = totalMinutes > 0 ? `${totalMinutes} min of reading` : "Free to browse";
+---
+
+<BaseLayout title={meta.label} description={meta.description}>
+  <div data-pagefind-body>
+  <section class="section-hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>Library {meta.index} · {meta.label}</p>
+      <h1>{meta.title}</h1>
+      <p>{meta.description}</p>
+      <p class="section-hero-guide">{meta.guide}</p>
+      <div class="section-hero-meta">
+        <span>{count} {count === 1 ? "page" : "pages"}</span>
+        <span>{reading}</span>
+        <span>Checked December 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="section-cards">
+      {items.map((item, position) => (
+        <a class="section-card" href={href(`/${section}/${item.id}`)}>
+          <span class="section-card-index">{pad(position + 1)}</span>
+          <h2>{item.data.title}</h2>
+          <p>{item.data.description}</p>
+          <div class="meta">
+            <span>{kind[section]}</span>
+            <span>Open →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    {IntroContent && (
+      <div class="prose section-guide">
+        <p class="section-guide-title">How this library works</p>
+        <IntroContent />
+      </div>
+    )}
+  </div>
+  </div>
+</BaseLayout>

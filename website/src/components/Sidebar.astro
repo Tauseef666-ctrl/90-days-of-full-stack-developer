@@ -1,0 +1,176 @@
+---
+import { curriculum, currentPath, dayPath, href, pad, weekPath } from "../lib/site";
+
+export type SectionSidebar = {
+  key: string;
+  title: string;
+  items: { slug: string; title: string }[];
+};
+
+interface Props {
+  variant: "curriculum" | "section" | "pages";
+  section?: SectionSidebar;
+}
+
+const { variant, section } = Astro.props;
+const path = currentPath(Astro.url.pathname);
+
+const currentDay = path.match(/^\/days\/day-(\d{2})/)?.[1];
+const currentWeek = path.match(/^\/weeks\/week-(\d{2})/)?.[1];
+const openWeek = currentDay
+  ? Math.ceil(Number(currentDay) / 7)
+  : currentWeek
+    ? Number(currentWeek)
+    : 1;
+
+const pages = [
+  { slug: "roadmap", title: "Roadmap" },
+  { slug: "learn", title: "Master resource list" },
+  { slug: "contributing", title: "Contributing" },
+  { slug: "code-of-conduct", title: "Code of conduct" },
+  { slug: "license", title: "License" },
+];
+---
+
+<aside class="sidebar" id="sidebar" data-sidebar data-pagefind-ignore>
+  {variant === "curriculum" && (
+    <>
+      <div class="sidebar-block">
+        <div class="sidebar-title">
+          <span>Your progress</span>
+          <a href={href("/progress")}>View</a>
+        </div>
+        <div class="sidebar-progress">
+          <div class="row">
+            <span>Days complete</span>
+            <b data-progress-count>0 / 90</b>
+          </div>
+          <div class="progress-track"><i data-progress-bar style="--p: 0%"></i></div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title">
+          <a href={href("/curriculum")}>Curriculum</a>
+          <span>13 weeks</span>
+        </div>
+        {curriculum.weeks.map((week) => (
+          <details open={week.n === openWeek}>
+            <summary>
+              <span class="wk">{pad(week.n)}</span>
+              <span class="theme">{week.title}</span>
+            </summary>
+            <ul class="sidebar-list">
+              <li>
+                <a class="sidebar-link" href={href(weekPath(week.n))}>
+                  Week overview →
+                </a>
+              </li>
+              {week.daysList.map((day) => (
+                <li>
+                  <a
+                    class="sidebar-link day-link"
+                    href={href(dayPath(day.d))}
+                    aria-current={path === dayPath(day.d) ? "page" : undefined}
+                    data-day-link={pad(day.d)}
+                  >
+                    <span class="day-dot" aria-hidden="true"></span>
+                    <span class="d">{pad(day.d)}</span>
+                    <span>{day.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title"><span>Keep going</span></div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href={href("/progress")}>Progress tracker</a></li>
+          <li><a class="sidebar-link" href={href("/cheatsheets")}>Cheatsheets</a></li>
+          <li><a class="sidebar-link" href={href("/interview")}>Interview prep</a></li>
+          <li><a class="sidebar-link" href={href("/templates")}>Daily note template</a></li>
+        </ul>
+      </div>
+    </>
+  )}
+
+  {variant === "section" && section && (
+    <>
+      <div class="sidebar-block">
+        <div class="sidebar-title">
+          <a href={href(`/${section.key}`)}>{section.title}</a>
+          <span>{section.items.length}</span>
+        </div>
+        <ul class="sidebar-list">
+          {section.items.map((item) => (
+            <li>
+              <a
+                class="sidebar-link"
+                href={href(`/${section.key}/${item.slug}`)}
+                aria-current={path === `/${section.key}/${item.slug}` ? "page" : undefined}
+              >
+                {item.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title"><span>All libraries</span></div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href={href("/projects")}>Projects</a></li>
+          <li><a class="sidebar-link" href={href("/cheatsheets")}>Cheatsheets</a></li>
+          <li><a class="sidebar-link" href={href("/interview")}>Interview prep</a></li>
+          <li><a class="sidebar-link" href={href("/resources")}>Resources</a></li>
+          <li><a class="sidebar-link" href={href("/docs")}>Guides</a></li>
+          <li><a class="sidebar-link" href={href("/templates")}>Templates</a></li>
+        </ul>
+      </div>
+    </>
+  )}
+
+  {variant === "pages" && (
+    <>
+      <div class="sidebar-block">
+        <div class="sidebar-title"><span>Repository</span></div>
+        <ul class="sidebar-list">
+          {pages.map((page) => (
+            <li>
+              <a
+                class="sidebar-link"
+                href={href(`/${page.slug}`)}
+                aria-current={path === `/${page.slug}` ? "page" : undefined}
+              >
+                {page.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title"><span>Explore</span></div>
+        <ul class="sidebar-list">
+          <li><a class="sidebar-link" href={href("/curriculum")}>Curriculum</a></li>
+          <li><a class="sidebar-link" href={href("/progress")}>Progress tracker</a></li>
+          <li><a class="sidebar-link" href={href("/search")}>Search</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-title"><span>Your progress</span></div>
+        <div class="sidebar-progress">
+          <div class="row">
+            <span>Days complete</span>
+            <b data-progress-count>0 / 90</b>
+          </div>
+          <div class="progress-track"><i data-progress-bar style="--p: 0%"></i></div>
+        </div>
+      </div>
+    </>
+  )}
+</aside>

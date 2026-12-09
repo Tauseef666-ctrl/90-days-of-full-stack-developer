@@ -1,0 +1,156 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Sidebar from "../components/Sidebar.astro";
+import Toc from "../components/Toc.astro";
+import { href } from "../lib/site";
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface PagerLink {
+  href: string;
+  title: string;
+  label?: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  kicker?: string;
+  crumbs?: { label: string; href?: string }[];
+  meta?: string[];
+  headings?: Heading[];
+  prev?: PagerLink;
+  next?: PagerLink;
+  editUrl?: string;
+  sidebar: {
+    variant: "curriculum" | "section" | "pages";
+    section?: { key: string; title: string; items: { slug: string; title: string }[] };
+  };
+  completeDay?: string;
+  noToc?: boolean;
+}
+
+const {
+  title,
+  description,
+  kicker,
+  crumbs = [],
+  meta = [],
+  headings = [],
+  prev,
+  next,
+  editUrl,
+  sidebar,
+  completeDay,
+  noToc = false,
+} = Astro.props;
+
+const toggleLabel =
+  sidebar.variant === "curriculum"
+    ? "Browse curriculum"
+    : sidebar.variant === "section"
+      ? "Browse section"
+      : "Browse pages";
+---
+
+<BaseLayout title={title} description={description} type="article">
+  <div class="wrap docs-shell">
+    <Sidebar variant={sidebar.variant} section={sidebar.section} />
+    <button
+      class="sidebar-backdrop"
+      type="button"
+      data-sidebar-backdrop
+      aria-label="Close the section navigation"
+      tabindex="-1"
+    ></button>
+
+    <div class="docs-main">
+      <button
+        class="sidebar-toggle"
+        type="button"
+        data-sidebar-toggle
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        {toggleLabel}
+      </button>
+
+      <article class="article" data-pagefind-body>
+        {crumbs.length > 0 && (
+          <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+            {crumbs.map((crumb, index) => (
+              <>
+                {index > 0 && <span class="sep" aria-hidden="true">/</span>}
+                {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}
+              </>
+            ))}
+          </nav>
+        )}
+
+        <header class="article-header" data-pagefind-ignore>
+          {kicker && <p class="article-kicker">{kicker}</p>}
+          <h1 class="article-title">{title}</h1>
+          {description && <p class="article-desc">{description}</p>}
+          {meta.length > 0 && (
+            <div class="article-meta">
+              {meta.map((item) => <span class="meta-pill">{item}</span>)}
+            </div>
+          )}
+          {completeDay && (
+            <div class="complete-row">
+              <p>Finished today? Make the streak visible.</p>
+              <button
+                class="complete-btn"
+                type="button"
+                data-complete-day={completeDay}
+                aria-pressed="false"
+              >
+                <span class="box" aria-hidden="true"></span>
+                <span data-complete-label>Mark day complete</span>
+              </button>
+            </div>
+          )}
+        </header>
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        <footer class="article-footer" data-pagefind-ignore>
+          {editUrl ? <a class="edit-link" href={editUrl}>Edit this page on GitHub ↗</a> : <span></span>}
+          <a class="edit-link" href={href("/curriculum")}>Full curriculum →</a>
+        </footer>
+
+        {(prev || next) && (
+          <nav class="pager" aria-label="Previous and next" data-pagefind-ignore>
+            {prev ? (
+              <a href={prev.href} rel="prev">
+                <span class="label">{prev.label ?? "Previous"}</span>
+                <span class="title">← {prev.title}</span>
+              </a>
+            ) : (
+              <span></span>
+            )}
+            {next ? (
+              <a class="next" href={next.href} rel="next">
+                <span class="label">{next.label ?? "Next"}</span>
+                <span class="title">{next.title} →</span>
+              </a>
+            ) : (
+              <span></span>
+            )}
+          </nav>
+        )}
+      </article>
+    </div>
+
+    {!noToc && <Toc headings={headings} />}
+  </div>
+</BaseLayout>

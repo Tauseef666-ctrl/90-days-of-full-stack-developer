@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { dayPath, href } from "../lib/site";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="That page does not exist. Head back to the curriculum or search the site."
+  noindex
+>
+  <div class="wrap">
+    <div class="not-found">
+      <span class="code" aria-hidden="true">404</span>
+      <h1>This page did not make the cut.</h1>
+      <p>
+        The link may be old, or the page may have moved. The curriculum, cheatsheets, and project
+        briefs are all still where you left them.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={href("/curriculum")}>Browse the curriculum</a>
+        <a class="btn" href={href(dayPath(1))}>Open Day 1</a>
+        <a class="btn" href={href("/search")}>Search the site</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

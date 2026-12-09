@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { curriculum, dayPath, href } from "../lib/site";
+---
+
+<BaseLayout
+  title="Search"
+  description="Search the full 90-day curriculum, cheatsheets, interview questions, projects, and resources."
+>
+  <div class="wrap">
+    <div class="search-page" data-pagefind-ignore>
+      <p class="eyebrow"><span class="dot"></span>Search the whole curriculum</p>
+      <h1>Find the page <em>you need.</em></h1>
+      <p>
+        Search across {curriculum.stats.days} daily lessons, {curriculum.stats.weeks} weekly
+        overviews, {curriculum.stats.cheatsheets} cheatsheets, {curriculum.stats.interviewPrompts}+
+        interview prompts, project briefs, and the resource library. Results open the exact page.
+      </p>
+
+      <div class="search-box">
+        <div id="search"></div>
+        <p class="search-note" id="search-status">Loading the search index…</p>
+        <noscript>
+          <p class="search-note">
+            Search needs JavaScript. You can still browse the
+            <a class="text-link" href={href("/curriculum")}>curriculum</a> directly.
+          </p>
+        </noscript>
+      </div>
+
+      <div class="section-guide">
+        <p class="section-guide-title">Shortcuts & starting points</p>
+        <p class="route-note" style="margin-top: 0">
+          Press <kbd>/</kbd> or <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere on the site to jump here.
+        </p>
+        <div class="curriculum-jump" style="margin-top: 16px">
+          <a href={href(dayPath(1))}>Day 01</a>
+          <a href={href("/curriculum")}>Curriculum</a>
+          <a href={href("/cheatsheets")}>Cheatsheets</a>
+          <a href={href("/interview")}>Interview</a>
+          <a href={href("/projects")}>Projects</a>
+          <a href={href("/resources/tools")}>Toolbox</a>
+          <a href={href("/progress")}>Progress</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ base: import.meta.env.BASE_URL.replace(/\/$/, "") }}>
+    (function () {
+      var status = document.getElementById("search-status");
+      var mount = document.getElementById("search");
+      if (!mount || !status) return;
+
+      var css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = base + "/pagefind/pagefind-ui.css";
+      document.head.appendChild(css);
+
+      var script = document.createElement("script");
+      script.src = base + "/pagefind/pagefind-ui.js";
+      script.async = true;
+      script.onload = function () {
+        try {
+          new window.PagefindUI({
+            element: "#search",
+            bundlePath: base + "/pagefind/",
+            baseUrl: base + "/",
+            showImages: false,
+            showSubResults: true,
+            excerptLength: 28,
+            autofocus: true,
+            translations: {
+              placeholder: "Search lessons, concepts, commands…",
+              zero_results: "No results for [SEARCH_TERM]. Try a broader term.",
+            },
+          });
+          status.hidden = true;
+        } catch (error) {
+          status.textContent = "The search index could not start. Reload the page and try again.";
+        }
+      };
+      script.onerror = function () {
+        status.textContent =
+          "The search index is generated during a production build. Run `npm run build` and preview the site to search locally.";
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+</BaseLayout>
