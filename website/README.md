@@ -64,6 +64,20 @@ SITE_URL="https://example.com" SITE_BASE="" npm run build
 
 Update `siteUrl` in `src/lib/site.ts` and the manifest in `scripts/generate-assets.mjs` when the domain changes.
 
+### Stuck deployment
+
+If the live site returns 404 while the workflow is green, check the deployment status for the deployed commit:
+
+```bash
+gh api repos/<owner>/<repo>/pages/deployments/<commit-sha>
+```
+
+A non-terminal status such as `purging_cdn` for more than a few minutes means GitHub's Pages CDN is wedged. Cancel it and push a new commit (or run the workflow again):
+
+```bash
+gh api -X POST repos/<owner>/<repo>/pages/deployments/<commit-sha>/cancel
+```
+
 ## Progress tracking
 
 Day completion is stored in `localStorage` under `fs90:progress:v1`. It is per-browser and never leaves the device. There is no account, backend, or analytics on the site.
