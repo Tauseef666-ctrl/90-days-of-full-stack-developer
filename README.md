@@ -9,6 +9,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
+**Read it as a website:** [tauseef666-ctrl.github.io/90-days-of-fullstack-developer](https://tauseef666-ctrl.github.io/90-days-of-fullstack-developer/)
+
 [Start here](#-start-here) · [Curriculum](#-curriculum-at-a-glance) · [Projects](projects/) · [Resources](LEARN.md) · [Progress](PROGRESS.md)
 
 </div>
@@ -201,6 +203,7 @@ Use **[templates/daily-note.md](templates/daily-note.md)** for every day. Your n
 ├── resources/                 ← courses, books, YouTube, practice, tools, glossary
 ├── templates/                 ← daily note, weekly review, project README
 ├── docs/                      ← study method, getting help, FAQ
+├── website/                   ← Astro source for the public site (generated from this repo)
 └── notes/                     ← your own daily notes (start here!)
 ```
 
@@ -219,6 +222,14 @@ Use **[templates/daily-note.md](templates/daily-note.md)** for every day. Your n
 - **[interview/](interview/)** — question banks and a preparation plan.
 
 Every core resource is free. If a link breaks or a paid resource is mislabeled, please open an issue — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 🌐 Website
+
+The curriculum is also published as a searchable website with progress tracking, cheatsheets, interview banks, and the full project library:
+
+**[tauseef666-ctrl.github.io/90-days-of-fullstack-developer](https://tauseef666-ctrl.github.io/90-days-of-fullstack-developer/)**
+
+The site is generated from this repository's Markdown — there is no second copy of the content. The Astro source lives in [`website/`](website/), and [`.github/workflows/deploy-site.yml`](.github/workflows/deploy-site.yml) rebuilds and deploys it on every push to `main`.
 
 ## 🧠 Study rules
 
