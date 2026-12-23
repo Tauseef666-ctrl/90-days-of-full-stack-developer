@@ -13,7 +13,7 @@
 
 [Start here](#-start-here) · [Curriculum](#-curriculum-at-a-glance) · [Projects](projects/) · [Resources](LEARN.md) · [Progress](PROGRESS.md)
 
-**If this helps you, [star the repo](https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/stargazers) so other learners can find it.**
+**If this helps you, [star the repo](https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer) so other learners can find it.**
 
 </div>
 
@@ -459,7 +459,7 @@ The site is generated from this repository's Markdown — there is no second cop
 
 Contributions are welcome: fix a broken link, improve a day, add a cheatsheet, or suggest a better resource. Start with **[docs/GOOD_FIRST_ISSUES.md](docs/GOOD_FIRST_ISSUES.md)** for five concrete first PRs, then read **[CONTRIBUTING.md](CONTRIBUTING.md)** and **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)**.
 
-If this repo helps you, consider [starring it](https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/stargazers) so other learners can find it.
+If this repo helps you, consider [starring it](https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer) so other learners can find it.
 
 ## 📄 License
 
