@@ -203,6 +203,8 @@ function yamlFrontmatter(data) {
 // Routes
 // ---------------------------------------------------------------------------
 
+const SITE_EXCLUDE = new Set(["docs/GOOD_FIRST_ISSUES.md"]);
+
 const routeMap = new Map();
 routeMap.set("README.md", "/");
 routeMap.set("ROADMAP.md", "/roadmap");
@@ -225,7 +227,7 @@ for (const section of Object.keys(SECTIONS)) {
   routeMap.set(section, `/${section}`);
   routeMap.set(`${section}/README.md`, `/${section}`);
   for (const file of listMarkdown(section)) {
-    if (file === "README.md") continue;
+    if (file === "README.md" || SITE_EXCLUDE.has(`${section}/${file}`)) continue;
     routeMap.set(`${section}/${file}`, `/${section}/${file.replace(/\.md$/, "")}`);
   }
 }
@@ -461,7 +463,7 @@ for (const [section, config] of Object.entries(SECTIONS)) {
   });
 
   for (const file of listMarkdown(section)) {
-    if (file === "README.md") continue;
+    if (file === "README.md" || SITE_EXCLUDE.has(`${section}/${file}`)) continue;
     const slug = file.replace(/\.md$/, "");
     const raw = read(`${section}/${file}`);
     const parsed = matter(raw);

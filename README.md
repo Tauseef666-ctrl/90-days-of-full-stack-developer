@@ -2,7 +2,7 @@
 
 # 90 Days of Full Stack Development
 
-**From your first HTML tag to a deployed, tested, full-stack application.**
+**A complete, project-based 90-day curriculum that takes you from your first HTML tag to a deployed, tested, full-stack application.**
 
 [![Days](https://img.shields.io/badge/plan-90%20days-blue?style=flat-square)](#-curriculum-at-a-glance)
 [![Stack](https://img.shields.io/badge/stack-TypeScript%20%C2%B7%20React%20%C2%B7%20Next.js%20%C2%B7%20Node%20%C2%B7%20PostgreSQL-3178c6?style=flat-square)](#-the-stack)
@@ -13,20 +13,37 @@
 
 [Start here](#-start-here) · [Curriculum](#-curriculum-at-a-glance) · [Projects](projects/) · [Resources](LEARN.md) · [Progress](PROGRESS.md)
 
+**If this helps you, [star the repo](https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/stargazers) so other learners can find it.**
+
 </div>
 
 > **A note on "mastery".** You cannot master all of full-stack development in 90 days — nobody can. Mastery is built over years of shipping, debugging, reading other people's code, and going deeper. What 90 focused days *can* do is take you from zero to a confident, job-ready junior developer with three real projects, a deployed application, tests, CI/CD, and the map you need to keep growing. This repo is that map. It is honest about the work and structured so you actually finish.
 
 ---
 
+## ⚡ 60-second quickstart
+
+1. **Bookmark the site:** [tauseef666-ctrl.github.io/90-days-of-full-stack-developer](https://tauseef666-ctrl.github.io/90-days-of-full-stack-developer/) — every lesson, searchable, with progress saved in your browser.
+2. **Open [Day 1](days/day-01.md)** and build your first HTML page. No installs are needed yet; a browser and a text editor are enough.
+3. **Make it yours:** fork the repo, tick days in [PROGRESS.md](PROGRESS.md), and copy [templates/daily-note.md](templates/daily-note.md) to `notes/day-01.md`.
+
+```bash
+git clone https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer.git
+cd 90-days-of-full-stack-developer
+```
+
+---
+
 ## 📚 Table of Contents
 
+- [60-second quickstart](#-60-second-quickstart)
 - [Why this repo exists](#-why-this-repo-exists)
 - [Who this is for](#-who-this-is-for)
 - [The stack](#-the-stack)
 - [What you will build](#-what-you-will-build)
 - [How the 90 days work](#-how-the-90-days-work)
 - [Curriculum at a glance](#-curriculum-at-a-glance)
+- [Day-by-day index](#-day-by-day-index)
 - [Start here](#-start-here)
 - [The daily loop](#-the-daily-loop)
 - [Repository structure](#-repository-structure)
@@ -135,6 +152,204 @@ Plus four weekly mini-projects: a quiz app, an API dashboard, a movie/recipe exp
 
 The full day-by-day plan lives in **[CURRICULUM.md](CURRICULUM.md)**. Each day has its own page in [`days/`](days/), and each week has an overview in [`weeks/`](weeks/).
 
+## 📅 Day-by-day index
+
+All 90 lessons, grouped by week. Week overviews live in [`weeks/`](weeks/).
+
+<details>
+<summary><strong>Week 1 — Web foundations & developer setup</strong> · Days 1–7</summary>
+
+| Day | Lesson |
+|---:|---|
+| 1 | [How the web works & your first page](days/day-01.md) |
+| 2 | [Set up a professional developer environment](days/day-02.md) |
+| 3 | [Semantic HTML and document structure](days/day-03.md) |
+| 4 | [Git, GitHub, and your first real commits](days/day-04.md) |
+| 5 | [Links, images, lists, and file paths](days/day-05.md) |
+| 6 | [Accessibility foundations](days/day-06.md) |
+| 7 | [Project day: ship the profile page](days/day-07.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 2 — HTML, CSS & responsive layout</strong> · Days 8–14</summary>
+
+| Day | Lesson |
+|---:|---|
+| 8 | [Forms part 1: inputs and labels](days/day-08.md) |
+| 9 | [Forms part 2: groups, errors, and choices](days/day-09.md) |
+| 10 | [CSS fundamentals: cascade, specificity, box model](days/day-10.md) |
+| 11 | [Typography, spacing, and visual rhythm](days/day-11.md) |
+| 12 | [Flexbox: one-dimensional layout](days/day-12.md) |
+| 13 | [CSS Grid: two-dimensional layout](days/day-13.md) |
+| 14 | [Project day: responsive landing page](days/day-14.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 3 — Modern CSS, design systems & UI craft</strong> · Days 15–21</summary>
+
+| Day | Lesson |
+|---:|---|
+| 15 | [Fluid responsive design and container queries](days/day-15.md) |
+| 16 | [Modern CSS: custom properties, nesting, and :has()](days/day-16.md) |
+| 17 | [Motion: transitions, keyframes, and restraint](days/day-17.md) |
+| 18 | [Design tokens and a small design system](days/day-18.md) |
+| 19 | [Tailwind CSS 4: utility-first styling](days/day-19.md) |
+| 20 | [Web performance and image strategy](days/day-20.md) |
+| 21 | [Project day: design system rebuild](days/day-21.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 4 — JavaScript fundamentals</strong> · Days 22–28</summary>
+
+| Day | Lesson |
+|---:|---|
+| 22 | [JavaScript fundamentals: values, types, and operators](days/day-22.md) |
+| 23 | [Control flow, functions, scope, and closures](days/day-23.md) |
+| 24 | [Arrays and objects: map, filter, reduce](days/day-24.md) |
+| 25 | [The DOM: selection, events, and rendering](days/day-25.md) |
+| 26 | [Forms, validation, and localStorage](days/day-26.md) |
+| 27 | [Errors, debugging, and DevTools](days/day-27.md) |
+| 28 | [Project day: ship the quiz app](days/day-28.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 5 — Browser APIs, async JavaScript & testing</strong> · Days 29–35</summary>
+
+| Day | Lesson |
+|---:|---|
+| 29 | [Modules, npm, and Vite](days/day-29.md) |
+| 30 | [Async JavaScript: promises and the event loop](days/day-30.md) |
+| 31 | [Fetch, HTTP, and REST](days/day-31.md) |
+| 32 | [APIs in practice: auth, pagination, and rate limits](days/day-32.md) |
+| 33 | [Browser storage and caching](days/day-33.md) |
+| 34 | [Testing with Vitest](days/day-34.md) |
+| 35 | [Project day: API dashboard](days/day-35.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 6 — TypeScript & React foundations</strong> · Days 36–42</summary>
+
+| Day | Lesson |
+|---:|---|
+| 36 | [TypeScript fundamentals](days/day-36.md) |
+| 37 | [Generics, utility types, and type-safe APIs](days/day-37.md) |
+| 38 | [React fundamentals: components and JSX](days/day-38.md) |
+| 39 | [State, events, and controlled forms](days/day-39.md) |
+| 40 | [Effects, refs, and the Rules of React](days/day-40.md) |
+| 41 | [Composition, custom hooks, and context](days/day-41.md) |
+| 42 | [Project day: typed React task manager](days/day-42.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 7 — React ecosystem & production patterns</strong> · Days 43–49</summary>
+
+| Day | Lesson |
+|---:|---|
+| 43 | [Routing with React Router](days/day-43.md) |
+| 44 | [Server state with TanStack Query](days/day-44.md) |
+| 45 | [Choosing a state management approach](days/day-45.md) |
+| 46 | [Forms and validation with React Hook Form + Zod](days/day-46.md) |
+| 47 | [Styling and accessible components with shadcn/ui](days/day-47.md) |
+| 48 | [Testing React with Testing Library and MSW](days/day-48.md) |
+| 49 | [Project day: routed explorer app](days/day-49.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 8 — Node.js, Express & API design</strong> · Days 50–56</summary>
+
+| Day | Lesson |
+|---:|---|
+| 50 | [The Node.js runtime](days/day-50.md) |
+| 51 | [HTTP and Express 5 fundamentals](days/day-51.md) |
+| 52 | [REST API design](days/day-52.md) |
+| 53 | [Middleware, validation, and error handling](days/day-53.md) |
+| 54 | [Authentication and authorization](days/day-54.md) |
+| 55 | [Uploads, email, rate limits, and hardening](days/day-55.md) |
+| 56 | [Project day: production-style REST API](days/day-56.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 9 — Databases, SQL & data modeling</strong> · Days 57–63</summary>
+
+| Day | Lesson |
+|---:|---|
+| 57 | [SQL fundamentals](days/day-57.md) |
+| 58 | [Joins, aggregation, and subqueries](days/day-58.md) |
+| 59 | [Schema design and normalization](days/day-59.md) |
+| 60 | [Indexes, query plans, and transactions](days/day-60.md) |
+| 61 | [Prisma 7: schema, migrations, and queries](days/day-61.md) |
+| 62 | [MongoDB and Redis: knowing the alternatives](days/day-62.md) |
+| 63 | [Project day: API + PostgreSQL](days/day-63.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 10 — Full-stack Next.js & product features</strong> · Days 64–70</summary>
+
+| Day | Lesson |
+|---:|---|
+| 64 | [Next.js 16 App Router foundations](days/day-64.md) |
+| 65 | [Server Components, streaming, and caching](days/day-65.md) |
+| 66 | [Route handlers and Server Actions](days/day-66.md) |
+| 67 | [Authentication with Better Auth](days/day-67.md) |
+| 68 | [Product features: dashboard, search, and optimistic UI](days/day-68.md) |
+| 69 | [Payments with Stripe](days/day-69.md) |
+| 70 | [Project day: deploy the SaaS MVP](days/day-70.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 11 — Testing, security & code quality</strong> · Days 71–77</summary>
+
+| Day | Lesson |
+|---:|---|
+| 71 | [Testing strategy: what to test and what not to](days/day-71.md) |
+| 72 | [Integration tests with a real database](days/day-72.md) |
+| 73 | [End-to-end tests with Playwright](days/day-73.md) |
+| 74 | [The OWASP Top 10 in your own app](days/day-74.md) |
+| 75 | [Authorization, secrets, and security headers](days/day-75.md) |
+| 76 | [Code quality: lint, format, and strict types](days/day-76.md) |
+| 77 | [Project day: harden TaskFlow](days/day-77.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 12 — Docker, CI/CD & deployment</strong> · Days 78–84</summary>
+
+| Day | Lesson |
+|---:|---|
+| 78 | [Docker fundamentals](days/day-78.md) |
+| 79 | [Docker Compose: the whole stack](days/day-79.md) |
+| 80 | [GitHub Actions: a real CI pipeline](days/day-80.md) |
+| 81 | [Deployment: production, domains, and rollbacks](days/day-81.md) |
+| 82 | [Observability: logs, errors, and alerts](days/day-82.md) |
+| 83 | [Performance and caching under load](days/day-83.md) |
+| 84 | [Project day: ship with a pipeline](days/day-84.md) |
+
+</details>
+
+<details>
+<summary><strong>Week 13 — Capstone, portfolio & career</strong> · Days 85–90</summary>
+
+| Day | Lesson |
+|---:|---|
+| 85 | [Capstone: scope, spec, and architecture](days/day-85.md) |
+| 86 | [Capstone sprint 1: auth and the spine](days/day-86.md) |
+| 87 | [Capstone sprint 2: the differentiator](days/day-87.md) |
+| 88 | [Capstone sprint 3: quality and security](days/day-88.md) |
+| 89 | [Portfolio, resume, and demo](days/day-89.md) |
+| 90 | [Interview prep and the next 90 days](days/day-90.md) |
+
+</details>
+
 ## 🚀 Start here
 
 ### 1. Fork and clone
@@ -202,7 +417,7 @@ Use **[templates/daily-note.md](templates/daily-note.md)** for every day. Your n
 ├── interview/                 ← JS, React, backend, behavioral, system design
 ├── resources/                 ← courses, books, YouTube, practice, tools, glossary
 ├── templates/                 ← daily note, weekly review, project README
-├── docs/                      ← study method, getting help, FAQ
+├── docs/                      ← study method, getting help, FAQ, good first issues
 ├── website/                   ← Astro source for the public site (generated from this repo)
 └── notes/                     ← your own daily notes (start here!)
 ```
@@ -242,9 +457,9 @@ The site is generated from this repository's Markdown — there is no second cop
 
 ## 🤝 Contributing
 
-Contributions are welcome: fix a broken link, improve a day, add a cheatsheet, or suggest a better resource. Please read **[CONTRIBUTING.md](CONTRIBUTING.md)** and **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** first.
+Contributions are welcome: fix a broken link, improve a day, add a cheatsheet, or suggest a better resource. Start with **[docs/GOOD_FIRST_ISSUES.md](docs/GOOD_FIRST_ISSUES.md)** for five concrete first PRs, then read **[CONTRIBUTING.md](CONTRIBUTING.md)** and **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)**.
 
-If this repo helps you, consider starring it so other learners can find it.
+If this repo helps you, consider [starring it](https://github.com/Tauseef666-ctrl/90-days-of-full-stack-developer/stargazers) so other learners can find it.
 
 ## 📄 License
 

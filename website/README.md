@@ -24,7 +24,7 @@ npm run build        # sync + static build + Pagefind index
 npm run preview      # preview the production build
 npm run check        # Astro/TypeScript diagnostics
 npm run check:links  # crawl dist/ and validate every internal link
-npm run assets       # regenerate favicon/OG/manifest images
+npm run assets       # regenerate favicon/OG/manifest images + .github/social-preview.png
 ```
 
 ## Structure
@@ -77,6 +77,10 @@ A non-terminal status such as `purging_cdn` for more than a few minutes means Gi
 ```bash
 gh api -X POST repos/<owner>/<repo>/pages/deployments/<commit-sha>/cancel
 ```
+
+### Social preview
+
+GitHub has no API for the repository social preview image, so this is a manual one-time step: open **Settings → General → Social preview → Edit** and upload [`.github/social-preview.png`](../.github/social-preview.png) (1280×640). Regenerate it with `npm run assets`.
 
 ## Progress tracking
 

@@ -9,6 +9,7 @@ import sharp from "sharp";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.resolve(__dirname, "../public");
+const REPO_ROOT = path.resolve(__dirname, "../..");
 fs.mkdirSync(PUBLIC, { recursive: true });
 
 const PAPER = "#f4efe4";
@@ -54,7 +55,39 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="1128" y="552" font-family="DejaVu Sans Mono, monospace" font-size="14" letter-spacing="1" fill="${MUTED}" text-anchor="end">ONE DAY. ONE COMMIT.</text>
 
   <rect x="0" y="602" width="1200" height="28" fill="${INK}"/>
-  <text x="1128" y="621" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="2" fill="${PAPER}" text-anchor="end">TAUSEEF666-CTRL.GITHUB.IO/90-DAYS-OF-FULLSTACK-DEVELOPER</text>
+  <text x="1128" y="621" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="2" fill="${PAPER}" text-anchor="end">TAUSEEF666-CTRL.GITHUB.IO/90-DAYS-OF-FULL-STACK-DEVELOPER</text>
+</svg>`;
+
+const socialPreview = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="${LINE}" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="${PAPER}"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1280" height="8" fill="${ACCENT}"/>
+
+  <rect x="76" y="60" width="52" height="52" fill="${INK}"/>
+  <text x="102" y="98" font-family="DejaVu Serif, Georgia, serif" font-size="30" font-weight="700" fill="${PAPER}" text-anchor="middle">90</text>
+  <rect x="120" y="104" width="8" height="8" fill="${ACCENT}"/>
+
+  <text x="148" y="80" font-family="DejaVu Sans Mono, monospace" font-size="15" letter-spacing="4" fill="${INK}">90 DAYS OF FULL STACK</text>
+  <text x="148" y="102" font-family="DejaVu Sans Mono, monospace" font-size="12" letter-spacing="3" fill="${MUTED}">A COMPLETE, PROJECT-BASED CURRICULUM</text>
+  <text x="1204" y="80" font-family="DejaVu Sans Mono, monospace" font-size="13" letter-spacing="3" fill="${MUTED}" text-anchor="end">DEC 2026</text>
+  <text x="1204" y="102" font-family="DejaVu Sans Mono, monospace" font-size="12" letter-spacing="2" fill="${MUTED}" text-anchor="end">FREE-FIRST · MIT</text>
+
+  <text x="76" y="268" font-family="DejaVu Serif, Georgia, serif" font-size="82" fill="${INK}">From your first HTML tag</text>
+  <text x="76" y="356" font-family="DejaVu Serif, Georgia, serif" font-size="82" fill="${INK}">to a deployed</text>
+  <text x="76" y="444" font-family="DejaVu Serif, Georgia, serif" font-size="82" font-style="italic" fill="${ACCENT}">full-stack product.</text>
+
+  <line x1="76" y1="498" x2="1204" y2="498" stroke="${LINE}" stroke-width="1"/>
+  <text x="76" y="544" font-family="DejaVu Sans Mono, monospace" font-size="16" letter-spacing="1" fill="${INK}">90 LESSONS · 13 WEEKS · 3 PROJECTS · 200–270 HOURS</text>
+  <text x="76" y="576" font-family="DejaVu Sans Mono, monospace" font-size="14" letter-spacing="1" fill="${MUTED}">TYPESCRIPT · REACT 19 · NEXT.JS 16 · NODE · POSTGRESQL</text>
+  <text x="1204" y="558" font-family="DejaVu Sans Mono, monospace" font-size="14" letter-spacing="1" fill="${MUTED}" text-anchor="end">ONE DAY. ONE COMMIT.</text>
+
+  <rect x="0" y="612" width="1280" height="28" fill="${INK}"/>
+  <text x="1204" y="631" font-family="DejaVu Sans Mono, monospace" font-size="11" letter-spacing="2" fill="${PAPER}" text-anchor="end">TAUSEEF666-CTRL.GITHUB.IO/90-DAYS-OF-FULL-STACK-DEVELOPER</text>
 </svg>`;
 
 const sizes = [
@@ -69,6 +102,9 @@ for (const [name, size] of sizes) {
 }
 
 await sharp(Buffer.from(og)).png().toFile(path.join(PUBLIC, "og.png"));
+
+fs.mkdirSync(path.join(REPO_ROOT, ".github"), { recursive: true });
+await sharp(Buffer.from(socialPreview)).png().toFile(path.join(REPO_ROOT, ".github/social-preview.png"));
 
 const manifest = {
   name: "90 Days of Full Stack",
@@ -88,4 +124,4 @@ const manifest = {
 
 fs.writeFileSync(path.join(PUBLIC, "site.webmanifest"), `${JSON.stringify(manifest, null, 2)}\n`);
 
-console.log("Generated favicon.svg, PNG icons, site.webmanifest, and og.png");
+console.log("Generated favicon.svg, PNG icons, site.webmanifest, og.png, and .github/social-preview.png");

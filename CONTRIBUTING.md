@@ -4,6 +4,8 @@ Thanks for wanting to make this repo better. It is a learning resource, so the b
 
 ## Ways to contribute
 
+New here? **[docs/GOOD_FIRST_ISSUES.md](docs/GOOD_FIRST_ISSUES.md)** lists five concrete starter tasks with exact files and acceptance criteria.
+
 | Contribution | What it looks like |
 |---|---|
 | **Fix a broken link** | The highest-value, lowest-effort PR. Include the replacement URL and one line on why it is equivalent. |
